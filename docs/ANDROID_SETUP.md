@@ -8,7 +8,7 @@ Please notify me of any errors or missing steps, especially for non-Windows as t
 
 Java JDK is needed for Android compilation. You can get JDK 17 [here](https://adoptium.net/temurin/releases/?version=17).
 <br>
-You can download the standalone files. or for Windows and macOS, you can get the installer.
+You can download the standalone files, or for Windows and macOS, you can get the installer.
 
 # Android Installation
 
