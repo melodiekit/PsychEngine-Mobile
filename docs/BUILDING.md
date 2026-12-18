@@ -1,3 +1,7 @@
+# Android Build Instructions
+
+To compile for Android, please refer to [here](/docs/ANDROID_SETUP.md).
+
 # Psych Engine Build Instructions
 
 * [Dependencies](#dependencies)
