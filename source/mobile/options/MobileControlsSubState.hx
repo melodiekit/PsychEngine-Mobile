@@ -261,7 +261,7 @@ class MobileControlsSubState extends MusicBeatSubstate
 
 	function hideUI(hide:Bool = false) {
 		showingUI = !hide;
-		for (button in [curControl, leftArrow, rightArrow, exitButton, resetButton, hideButton, rebindButton]) {
+		for (button in [curControl, leftArrow, rightArrow, exitButton, resetButton, snapButton, hideButton, rebindButton]) {
 			if (button == null) continue;
 
 			if (button == hideButton) {

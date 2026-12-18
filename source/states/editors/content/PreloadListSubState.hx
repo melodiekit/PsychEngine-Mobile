@@ -112,7 +112,6 @@ class PreloadListSubState extends MusicBeatSubstate implements PsychUIEvent
 		function addToList(path:Path, isFolder:Bool)
 		{
 			var exePath:String = Sys.getCwd().replace('\\', '/');
-			trace (exePath + ' - ' + path.dir);
 			if(path.dir.startsWith(exePath))
 			{
 				var pathStr:String = path.dir.substr(exePath.length);

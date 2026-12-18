@@ -2,8 +2,6 @@ package backend.ui;
 
 import backend.ui.PsychUIBox.UIStyleData;
 
-import mobile.backend.TouchUtil;
-
 class PsychUIDropDownMenu extends PsychUIInputText
 {
 	public static final CLICK_EVENT = "dropdown_click";

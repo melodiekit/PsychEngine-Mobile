@@ -11,6 +11,10 @@ class PsychTouch extends FlxTouch
 	public var doublePressed:Bool = false;
 
 	public var swiped:Bool = false;
+	public var swipedLeft:Bool = false;
+	public var swipedRight:Bool = false;
+	public var swipedUp:Bool = false;
+	public var swipedDown:Bool = false;
 	public var justMoved(get, never):Bool;
 	public var deltaX(get, never):Int;
 	public var deltaY(get, never):Int;
@@ -34,7 +38,7 @@ class PsychTouch extends FlxTouch
 		deltaAccumlationY = 0;
 		deltaScreenAccumlationX = 0;
 		deltaScreenAccumlationY = 0;
-		swiped = false;
+		swiped = swipedLeft = swipedDown = swipedUp = swipedRight = false;
 		doublePressed = false;
 	}
 
@@ -51,6 +55,10 @@ class PsychTouch extends FlxTouch
 		deltaScreenAccumlationY += deltaScreenY;
 		if (!swiped && (Math.abs(deltaAccumlationX) >= swipeThreshold || Math.abs(deltaAccumlationY) >= swipeThreshold)) {
 			swiped = true;
+			if (deltaAccumlationX <= -swipeThreshold) swipedLeft = true;
+			else if (deltaAccumlationX >= swipeThreshold) swipedRight = true;
+			if (deltaAccumlationY <= -swipeThreshold) swipedUp = true;
+			else if (deltaAccumlationY >= swipeThreshold) swipedDown = true;
 		}
 		if (pressed && justDoublePressed) {
 			justDoublePressed = false;

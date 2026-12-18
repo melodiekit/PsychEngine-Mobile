@@ -251,6 +251,7 @@ class VirtualPad extends MobileInputManager implements IMobileControls
 	}
 
 	public function setLayout(name:String):Void {
+		#if !mobile return; #end
 		var layout:Array<ButtonLayout> = layouts.get(name);
 		if (layout == null) return;
 

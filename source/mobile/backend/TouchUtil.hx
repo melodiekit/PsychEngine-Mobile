@@ -17,6 +17,10 @@ class TouchUtil
 	public static var justReleased(get, never):Bool;
 	public static var released(get, never):Bool;
 	public static var swiped(get, never):Bool;
+	public static var swipedLeft(get, never):Bool;
+	public static var swipedRight(get, never):Bool;
+	public static var swipedUp(get, never):Bool;
+	public static var swipedDown(get, never):Bool;
 	public static var input(get, never):#if mobile PsychTouch #else FlxMouse #end;
 
 	public static function init() {
@@ -149,14 +153,20 @@ class TouchUtil
 					if (TouchUtil.overlapsPoint(cast obj, TouchUtil.getJustPressedPosition(camera, touch), offset, true, camera ?? obj.camera)) return true;
 				}
 			}
-			else if (TouchUtil.overlapsPoint(cast obj, TouchUtil.getJustPressedPosition(camera), offset, true, camera ?? obj.camera)) return true;
+			else {
+				for (touch in TouchUtil.inputs.list) {
+					if (TouchUtil.overlapsPoint(cast obj, TouchUtil.getJustPressedPosition(camera, touch), offset, true, camera ?? obj.camera)) return true;
+				}
+			}
 		}
 		return false;
 	}
 
 	public static function getJustPressedPosition(?camera:FlxCamera, touchToCheck:PsychTouch = null):FlxPoint {
 		if (TouchUtil.input == null && touchToCheck == null) return null;
+		#if mobile
 		var input:PsychTouch = touchToCheck ?? TouchUtil.input;
+		#end
 		@:privateAccess
 		var justPressedPosition:FlxPoint = #if mobile input.justPressedPosition #else TouchUtil.input._leftButton.justPressedPosition #end;
 		if (input.justPressed) {
@@ -249,6 +259,54 @@ class TouchUtil
 		#if mobile
 		for (touch in TouchUtil.inputs.list) {
 			if (touch.swiped) {
+				return true;
+			}
+		}
+		#end
+
+		return false;
+	}
+
+	static function get_swipedLeft():Bool {
+		#if mobile
+		for (touch in TouchUtil.inputs.list) {
+			if (touch.swipedLeft) {
+				return true;
+			}
+		}
+		#end
+
+		return false;
+	}
+
+	static function get_swipedRight():Bool {
+		#if mobile
+		for (touch in TouchUtil.inputs.list) {
+			if (touch.swipedRight) {
+				return true;
+			}
+		}
+		#end
+
+		return false;
+	}
+
+	static function get_swipedUp():Bool {
+		#if mobile
+		for (touch in TouchUtil.inputs.list) {
+			if (touch.swipedUp) {
+				return true;
+			}
+		}
+		#end
+
+		return false;
+	}
+
+	static function get_swipedDown():Bool {
+		#if mobile
+		for (touch in TouchUtil.inputs.list) {
+			if (touch.swipedDown) {
 				return true;
 			}
 		}

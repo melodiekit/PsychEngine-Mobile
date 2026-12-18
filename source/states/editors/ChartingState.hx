@@ -596,7 +596,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 			"Ctrl + V - Paste Copied Notes",
 			"Ctrl + A - Select all in current Section",
 			"Ctrl + S - Quicksave",
-		]
+		];
 		#else
 		(!inExtraControls ? [
 			"Swipe - Move Conductor's Time",
@@ -900,10 +900,12 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 					fullTipText.text = getTipString();
 					var vis:Bool = !fullTipText.visible;
 					tipBg.visible = tipBg.active = fullTipText.visible = fullTipText.active = vis;
+					#if mobile
 					for (s in virtualPad) {
 						if (s == virtualPad.buttonF || !extraControlsCheckBox.checked && s == virtualPad.buttonE) continue;
 						s.exists = !vis;
 					}
+					#end
 				}
 
 				var goingBack:Bool = false;
@@ -1322,7 +1324,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 
 		if(selectionBox.visible)
 		{
-			if(TouchUtil.input != null && TouchUtil.input.released)
+			if(TouchUtil.input != null && #if mobile TouchUtil.input.released #else TouchUtil.input.releasedRight #end)
 			{
 				var sel = selectedNotes.copy();
 				updateSelectionBox();
@@ -1374,7 +1376,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 		if(SHOW_EVENT_COLUMN && lockedEvents) minX += GRID_SIZE;
 
 		var justMovedNotes:Bool = false;
-		if(isMovingNotes && #if !mobile TouchUtil.justPressed #else TouchUtil.justReleased && !TouchUtil.initiallyOverlapped([virtualPad], camUI, null) && !TouchUtil.swiped #end)
+		if(isMovingNotes && TouchUtil.justReleased #if mobile && !TouchUtil.initiallyOverlapped([virtualPad], camUI, null) && !TouchUtil.swiped #end)
 		{
 			stopMovingNotes();
 			justMovedNotes = true;
@@ -1386,7 +1388,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 		#else
 		var input = FlxG.mouse;
 		#end
-		if(!TouchUtil.initiallyOverlapped([virtualPad], camUI, null, [input]) && !TouchUtil.initiallyOverlapped([mainBox, infoBox, upperBox], camUI, null, [input]) && input.x >= minX && input.x < gridBg.x + gridBg.width)
+		if(input.x >= minX && input.x < gridBg.x + gridBg.width #if mobile && !TouchUtil.initiallyOverlapped([virtualPad], camUI, null, [input]) && !TouchUtil.initiallyOverlapped([mainBox, infoBox, upperBox], camUI, null, [input]) #end)
 		{
 			var diffX:Float = input.x - gridBg.x;
 			var diffY:Float = input.y - gridBg.y;
@@ -1482,7 +1484,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 				moveSelectedNotes(noteData, dummyArrow.y);
 			}
 			#end
-			else if(#if !mobile input.justPressed #else input.justReleased && !input.swiped #end && !justMovedNotes && !ignoreClickForThisFrame)
+			else if(#if !mobile input.justPressed #else input.justReleased && !input.swiped && !justMovedNotes #end && !ignoreClickForThisFrame)
 			{
 				if(FlxG.keys.pressed.CONTROL && input.justPressed)
 				{
@@ -1596,7 +1598,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 				}
 			}
 		}
-		else if(!TouchUtil.initiallyOverlapped([virtualPad], camUI, null, [input]) && !TouchUtil.initiallyOverlapped([mainBox, infoBox, upperBox], camUI, null, [input]) && !ignoreClickForThisFrame)
+		else if(!ignoreClickForThisFrame #if mobile && !TouchUtil.initiallyOverlapped([virtualPad], camUI, null, [input]) && !TouchUtil.initiallyOverlapped([mainBox, infoBox, upperBox], camUI, null, [input]) #end)
 		{
 			#if !mobile
 			if(input.justPressed)
@@ -1841,7 +1843,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 	{
 		trace(message);
 		outputTxt.text = message;
-		outputTxt.y = 100;
+		outputTxt.y = #if !mobile FlxG.height - outputTxt.height - 30 #else 100 #end;
 		outputAlpha = 4;
 		if(isError)
 		{
@@ -2536,7 +2538,9 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 
 	var playbackSlider:PsychUISlider;
 
+	#if mobile
 	var extraControlsCheckBox:PsychUICheckBox;
+	#end
 	var mouseSnapCheckBox:PsychUICheckBox;
 	var ignoreProgressCheckBox:PsychUICheckBox;
 	var hitsoundPlayerStepper:PsychUINumericStepper;
@@ -2567,15 +2571,15 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 		var offset = 0;
 		var width = 100;
 		#if mobile
-		width = 75;
 		extraControlsCheckBox = new PsychUICheckBox(objX, objY, 'Enable Extra Controls', width, updateExtraControls);
+		width = 75;
 		extraControlsCheckBox.checked = chartEditorSave.data.extraControls ?? true;
 		offset += 100;
 		#end
 
 		mouseSnapCheckBox = new PsychUICheckBox(objX + offset, objY, #if !mobile 'Mouse ' + #end 'Scroll Snap', width, function() chartEditorSave.data.mouseScrollSnap = mouseSnapCheckBox.checked);
 		mouseSnapCheckBox.checked = chartEditorSave.data.mouseScrollSnap;
-		offset += 100;
+		offset += #if !mobile 150 #else 100 #end;
 
 		ignoreProgressCheckBox = new PsychUICheckBox(objX + offset, objY, 'Ignore Progress Warnings', width, function() chartEditorSave.data.ignoreProgressWarns = ignoreProgressCheckBox.checked);
 		ignoreProgressCheckBox.checked = chartEditorSave.data.ignoreProgressWarns;
@@ -3242,6 +3246,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 
 	function updateExtraControls()
 	{
+		#if mobile
 		chartEditorSave.data.extraControls = extraControlsCheckBox.checked;
 		virtualPad.buttonE.exists = extraControlsCheckBox.checked;
 		if(!extraControlsCheckBox.checked && inExtraControls)
@@ -3251,6 +3256,7 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 			virtualPad.setLayout('default');
 		}
 		chartEditorSave.flush();
+		#end
 	}
 
 	function reloadNotesDropdowns()

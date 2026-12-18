@@ -346,7 +346,7 @@ class DialogueEditorState extends MusicBeatState implements PsychUIEventHandler.
 			}
 			var negaMult:Array<Int> = [1, -1];
 			var controlAnim:Array<Bool> = #if !mobile [FlxG.keys.justPressed.W, FlxG.keys.justPressed.S] #else [virtualPad.buttonUp.justPressed, virtualPad.buttonDown.justPressed] #end;
-			var controlText:Array<Bool> = #if !mobile [FlxG.keys.justPressed.D, FlxG.keys.justPressed.A] #else [virtualPad.buttonRight.justPressed, virtualPad.buttonLeft.justPressed]; #end
+			var controlText:Array<Bool> = #if !mobile [FlxG.keys.justPressed.D, FlxG.keys.justPressed.A] #else [virtualPad.buttonRight.justPressed, virtualPad.buttonLeft.justPressed] #end;
 			for (i in 0...controlAnim.length) {
 				if(controlAnim[i] && character.jsonFile.animations.length > 0) {
 					curAnim -= negaMult[i];

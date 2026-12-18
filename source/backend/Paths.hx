@@ -487,7 +487,7 @@ class Paths
 			if(FileSystem.exists(fileToCheck))
 				return fileToCheck;
 		}
-		return #if android StorageUtil.getPsychFolder() + #end 'mods/' + key;
+		return mods(key);
 	}
 	#end
 
