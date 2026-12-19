@@ -1,4 +1,4 @@
-# HaxeFlixel Android Setup Guide
+# HaxeFlixel Android Build Guide
 
 This guide will go over all of the necessary components needed to compile an Android build on HaxeFlixel.
 
