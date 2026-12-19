@@ -6,7 +6,7 @@ This fork aims to bring Psych Engine to mobile, bringing in almost every single 
 If you have any inquires or found any bugs, please open up an Issue on the Issues tab.
 Though, if you want to contribute to the fork, open up a Pull Request! Any contribution is greatly appreciated.
 
-## Installation:
+## Building:
 
 Refer to [the Build Instructions](/docs/BUILDING.md)
 
@@ -25,11 +25,12 @@ For this you can head over to [the wiki](https://shadowmario.github.io/psychengi
 
 There you can learn how to use the 212 PlayState funcions in your mod!
 
+## Mobile Port Credits
+* melodiekit - Porter
+
 ## Credits:
 * Shadow Mario - Main Programmer and Head of Psych Engine.
 * Riveren - Main Artist/Animator of Psych Engine.
-
-* melodiekit - Mobile Porter
 
 ### Special Thanks
 * bbpanzu - Ex-Team Member (Programmer).
