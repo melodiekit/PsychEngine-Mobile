@@ -14,6 +14,7 @@ import states.TitleState;
 	public var padAlpha:Float = 0.6;
 	public var controlAlpha:Float = 0.6;
 	public var extraButton:Bool = false;
+	public var pauseButton:Bool = true;
 	public var hitboxStyle:String = 'Normal';
 	public var hitboxHints:Bool = true;
 	public var hitboxExtraPosition:String = 'BOTTOM';

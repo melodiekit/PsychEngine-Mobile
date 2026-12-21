@@ -211,6 +211,11 @@ class PlayState extends MusicBeatState
 	public var camOther:FlxCamera;
 	public var cameraSpeed:Float = 1;
 
+	#if mobile
+	public var pauseCircle:FlxSprite;
+	public var pauseButton:FlxSprite;
+	#end
+
 	public var songScore:Int = 0;
 	public var songHits:Int = 0;
 	public var songMisses:Int = 0;
@@ -646,6 +651,36 @@ class PlayState extends MusicBeatState
 		addMobileControls();
 		mobileControls.currentMode.onPressed.add(onButtonPress);
 		mobileControls.currentMode.onReleased.add(onButtonRelease);
+
+		#if mobile
+		pauseButton = new FlxSprite();
+		pauseCircle = new FlxSprite();
+		if (ClientPrefs.data.pauseButton) {
+			pauseButton.frames = Paths.getSparrowAtlas('pauseButton');
+			pauseButton.animation.addByIndices('idle', 'pause', [0], "", 24, false);
+			pauseButton.scale.set(0.4, 0.4);
+			pauseButton.updateHitbox();
+			pauseButton.animation.play("idle");
+			pauseButton.setPosition((FlxG.width - pauseButton.width) - 35, 35);
+			pauseButton.cameras = [camControls];
+
+			pauseCircle.loadGraphic(Paths.image('pauseCircle'));
+			pauseCircle.scale.set(0.44, 0.4);
+			pauseCircle.updateHitbox();
+			pauseCircle.cameras = [camControls];
+			pauseCircle.x = ((pauseButton.x + (pauseButton.width / 2)) - (pauseCircle.width / 2));
+			pauseCircle.y = ((pauseButton.y + (pauseButton.height / 2)) - (pauseCircle.height / 2));
+			pauseCircle.alpha = 0.2;
+
+			add(pauseCircle);
+			add(pauseButton);
+			if (mobileControls.isHitbox) {
+				for (button in mobileControls.hitbox) {
+					button.deadZones.push(pauseCircle);
+				}
+			}
+		}
+		#end
 	}
 
 	function set_songSpeed(value:Float):Float
@@ -1704,7 +1739,7 @@ class PlayState extends MusicBeatState
 			botplayTxt.alpha = 1 - Math.sin((Math.PI * botplaySine) / 180);
 		}
 
-		if ((controls.PAUSE #if android || FlxG.android.justReleased.BACK #end) && startedCountdown && canPause)
+		if ((controls.PAUSE #if android || FlxG.android.justReleased.BACK #end #if mobile || ClientPrefs.data.pauseButton && TouchUtil.overlaps(pauseCircle) && TouchUtil.justReleased #end) && startedCountdown && canPause)
 		{
 			var ret:Dynamic = callOnScripts('onPause', null, true);
 			if(ret != LuaUtils.Function_Stop) {

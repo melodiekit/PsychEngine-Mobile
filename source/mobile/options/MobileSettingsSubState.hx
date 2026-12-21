@@ -34,6 +34,12 @@ class MobileSettingsSubState extends BaseOptionsMenu
 		option.scrollSpeed = 1;
 		addOption(option);
 
+		var option:Option = new Option('Pause Button',
+			'Adds a pause button.\nPressing the back button on Android will still pause the game.',
+			'pauseButton',
+			BOOL);
+		addOption(option);
+
 		var option:Option = new Option('Extra Button',
 			'Adds an extra button that can be used for mechanics, etc.\nDefaults to SPACE but can be rebinded in the mobile controls menu!',
 			'extraButton',
