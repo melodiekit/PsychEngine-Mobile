@@ -64,7 +64,7 @@ To compile for Android, run `lime test android`.
 
 ### How to Test a Build
 - USB:
-  - Go to your phone's developer options and turn on USB Debugging, then plug in a USB to your phone.<br>Note, for phones running MIUI/HyperOS, you also have to turn on Install via USB.
+  - Go to your phone's developer options and turn on USB Debugging, then plug in a USB to your phone.<br>NOTE: For phones running MIUI/HyperOS, you may have to turn on Install via USB.
 - Non-USB:
   - On your phone, go to developer options and turn on Wireless Debugging.
   - Press "Pair device with pairing code".
