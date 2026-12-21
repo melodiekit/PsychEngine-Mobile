@@ -23,7 +23,7 @@ If you do not need Android Studio and/or want an option that uses less storage s
 ### Installation:
 1. Install the [Android Studio installer](https://developer.android.com/studio).
 2. Go through the setup wizard and pick between "Standard" or "Custom".<br>"Custom" allows you to choose whether to install an AVD (Android Virtual Device) which can be used to emulate an Android build on your computer.
-3. After installing, click "More Actions" then "SDK Manager".<br>Click on "SDK Tools" and make sure "Show package details" is checked on.<br>Install Android SDK Build-Tools 34.0.0 and NDK (Side by side) 25.2.9519653.
+3. After installing, click "More Actions" then "SDK Manager".<br>Click on "SDK Tools" and make sure "Show package details" is checked on.<br>Install Android SDK Build-Tools 35.0.0 and NDK (Side by side) 27.0.12077973.
 
 ## #2: SDK Manager Command Line
 The second way is to install the command line tools.
@@ -32,7 +32,7 @@ The second way is to install the command line tools.
 1. Get the [command line tools](https://developer.android.com/studio#command-line-tools-only).
 2. Extract it to a folder.
 3. Add the full path leading up to the `bin` folder to the PATH environment variable. How to do this depends on your OS.<br>You may also have to restart the terminal after adding it.
-4. Run `android sdk install build-tools/34.0.0 ndk/25.2.9519653 platforms/android-35 platform-tools`.
+4. Run `android sdk install build-tools/35.0.0 ndk/27.0.12077973 platforms/android-35 platform-tools`.
 5. Go to your SDK folder which can be found below, then add the path leading up to the `platform-tools` folder to the PATH environment variable. This is needed to test builds so that Lime can use ADB.<br>Again, you may have to restart the terminal after adding it.
 
 # Configuring Paths
