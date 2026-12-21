@@ -14,9 +14,6 @@ import flixel.math.FlxPoint;
 import flixel.sound.FlxSound;
 import flixel.text.FlxText;
 import flixel.util.FlxDestroyUtil;
-#if FLX_TOUCH
-import flixel.input.touch.FlxTouch;
-#end
 import mobile.input.MobileInputID;
 
 /**
@@ -352,7 +349,7 @@ class TypedTouchButton<T:FlxSprite> extends FlxSprite implements IFlxInput
 		#if FLX_TOUCH
 		for (camera in cameras)
 		{
-			for (touch in FlxG.touches.list)
+			for (touch in TouchUtil.inputs.list)
 			{
 				for (zone in deadZones)
 				{

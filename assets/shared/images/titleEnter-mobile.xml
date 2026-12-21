@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Created with Heroic Packer v0.1.7 https://heroicpacker.heroeyad.dev/
+-->
+<TextureAtlas imagePath="titleEnter-mobile.png" width="1147" height="165" spritePadding="3" borderPadding="1">
+	<SubTexture name="ENTER FREEZE0000" x="1" y="1" width="1145" height="80" frameX="0" frameY="0" frameWidth="1480" frameHeight="80"/>
+	<SubTexture name="ENTER IDLE0000" x="1" y="84" width="1145" height="80" frameX="0" frameY="0" frameWidth="1480" frameHeight="80"/>
+	<SubTexture name="ENTER PRESSED0000" x="1" y="1" width="1145" height="80" frameX="0" frameY="0" frameWidth="1480" frameHeight="80"/>
+	<SubTexture name="ENTER PRESSED0001" x="1" y="84" width="1145" height="80" frameX="0" frameY="0" frameWidth="1480" frameHeight="80"/>
+</TextureAtlas>

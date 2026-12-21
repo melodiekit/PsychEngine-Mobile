@@ -173,8 +173,16 @@ class TitleState extends MusicBeatState
 
 
 		var animFrames:Array<FlxFrame> = [];
+		var titleFrames:String = 'titleEnter';
+		#if mobile
+		titleFrames = 'titleEnter-mobile';
+		if (getTitlePriority(titleFrames))
+			enterPosition.x -= 50;
+		else
+			titleFrames = 'titleEnter';
+		#end
 		titleText = new FlxSprite(enterPosition.x, enterPosition.y);
-		titleText.frames = Paths.getSparrowAtlas('titleEnter');
+		titleText.frames = Paths.getSparrowAtlas(titleFrames);
 		@:privateAccess
 		{
 			titleText.animation.findByPrefix(animFrames, "ENTER IDLE");
@@ -327,6 +335,49 @@ class TitleState extends MusicBeatState
 		return swagGoodArray;
 	}
 
+	function getTitlePriority(titleImage:String)
+	{
+		#if MODS_ALLOWED
+		if (Mods.currentModDirectory != null && Mods.currentModDirectory.length > 0)
+		{
+			var fileToCheck:String = Paths.mods(Mods.currentModDirectory + '/images/' + titleImage + '.png');
+			if (FileSystem.exists(fileToCheck))
+				return true;
+			else
+			{
+				fileToCheck = Paths.mods(Mods.currentModDirectory + '/images/titleEnter.png');
+				if (FileSystem.exists(fileToCheck))
+					return false;
+			}
+		}
+
+		for (mod in Mods.getGlobalMods())
+		{
+			var fileToCheck:String = Paths.mods(mod + '/images/' + titleImage + '.png');
+			if (FileSystem.exists(fileToCheck))
+				return true;
+			else
+			{
+				fileToCheck = Paths.mods(mod + '/images/titleEnter.png');
+				if (FileSystem.exists(fileToCheck))
+					return false;
+			}
+		}
+
+		var fileToCheck:String = Paths.mods('images/' + titleImage + '.png');
+		if (FileSystem.exists(fileToCheck))
+			return true;
+		else
+		{
+			fileToCheck = Paths.mods('images/titleEnter.png');
+			if (FileSystem.exists(fileToCheck))
+				return false;
+		}
+		#end
+
+		return Assets.exists(Paths.getSharedPath('images/' + titleImage + '.png'), IMAGE);
+	}
+
 	var transitioning:Bool = false;
 	private static var playJingle:Bool = false;
 	
@@ -342,13 +393,8 @@ class TitleState extends MusicBeatState
 		var pressedEnter:Bool = FlxG.keys.justPressed.ENTER || controls.ACCEPT;
 
 		#if mobile
-		for (touch in FlxG.touches.list)
-		{
-			if (touch.justPressed)
-			{
-				pressedEnter = true;
-			}
-		}
+		if (TouchUtil.justPressed)
+			pressedEnter = true;
 		#end
 
 		var gamepad:FlxGamepad = FlxG.gamepads.lastActive;
