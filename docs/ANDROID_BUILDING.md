@@ -53,7 +53,7 @@ Otherwise, use the path that you extracted it to.
 
 This is what should be given afterwards:
 - Android SDK: `path/to/sdk`
-- Android NDK: `path/to/sdk/ndk/25.2.9519653` (The NDK should normally be installed inside the SDK folder)
+- Android NDK: `path/to/sdk/ndk/27.0.12077973` (The NDK should normally be installed inside the SDK folder)
 - JDK: `path/to/jdk`
 
 # Building
